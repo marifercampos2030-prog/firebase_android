@@ -1,4 +1,8 @@
 package com.franlop.android_firebase.model
 
-class Note {
-}
+data class Note(
+    var id: String? = null,
+    var userId: String = "",
+    val title: String = "",
+    val content: String = ""
+)
