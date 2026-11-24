@@ -58,9 +58,10 @@ import com.franlop.android_firebase.ui.navigation.Routes
 import com.franlop.android_firebase.ui.screens.db.ContactsScreen
 
 import com.franlop.android_firebase.ui.screens.db.NotesScreen
-import com.franlop.android_firebase.ui.storage.CloudStorageScreen
+import com.franlop.android_firebase.ui.screens.storage.CloudStorageScreen
 import com.franlop.android_firebase.utils.AnalyticsManager
 import com.franlop.android_firebase.utils.AuthManager
+import com.franlop.android_firebase.utils.CloudStorageManager
 import com.franlop.android_firebase.utils.FirestoreManager
 import com.franlop.android_firebase.utils.RealtimeManager
 
@@ -226,6 +227,7 @@ fun RowScope.AddItem(screens: BottomNavScreen, currentDestination: NavDestinatio
 fun BottomNavGraph(navController: NavHostController, context: Context, authManager: AuthManager) {
     val realtime = RealtimeManager(context)
     val firestore = FirestoreManager(context)
+    val storage = remember(context) { CloudStorageManager(context) }
     NavHost(navController = navController, startDestination = BottomNavScreen.Contact.route) {
         composable(route = BottomNavScreen.Contact.route) {
             ContactsScreen(realtime = realtime, authManager = authManager)
@@ -234,7 +236,7 @@ fun BottomNavGraph(navController: NavHostController, context: Context, authManag
             NotesScreen(firestore = firestore)
         }
         composable(route = BottomNavScreen.Photos.route) {
-            CloudStorageScreen()
+            CloudStorageScreen(storage = storage)
         }
     }
 }
