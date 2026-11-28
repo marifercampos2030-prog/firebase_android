@@ -54,6 +54,7 @@ import com.franlop.android_firebase.utils.AuthManager
 import com.franlop.android_firebase.utils.AuthRes
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 import kotlinx.coroutines.launch
 
 @Composable
@@ -192,6 +193,22 @@ fun LoginScreen(analytics: AnalyticsManager, auth: AuthManager, navigation: NavC
             text = "Continuar con Google",
             icon = R.drawable.ic_google,
             color = Color(0xFFF1F1F1)
+        )
+        Spacer(modifier = Modifier.height(25.dp))
+        ClickableText(
+            text = AnnotatedString("Forzar cierre Crashlytics"),
+            onClick = {
+                val crashlytics = FirebaseCrashlytics.getInstance()
+                crashlytics.setCustomKey("pruebaClave", "valor de la prueba clave")
+                crashlytics.log("Mensaje personalizado desde un log")
+                throw RuntimeException("Error forzado desde LoginScreen")
+            },
+            style = TextStyle(
+                fontSize = 14.sp,
+                fontFamily = FontFamily.Default,
+                textDecoration = TextDecoration.Underline,
+                color = Purple40
+            )
         )
     }
 }

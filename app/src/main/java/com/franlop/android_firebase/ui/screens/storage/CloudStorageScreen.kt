@@ -51,8 +51,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-private const val FILE_PROVIDER_AUTHORITY = "com.franlop.android_firebase.provider"
-
 private data class PendingPhoto(val file: File, val uri: Uri)
 
 @Composable
@@ -122,7 +120,7 @@ fun CloudStorageScreen(storage: CloudStorageManager) {
             imageFile = context.createImageFile()
             val imageUri = FileProvider.getUriForFile(
                 context,
-                FILE_PROVIDER_AUTHORITY,
+                "${context.packageName}.provider",
                 imageFile
             )
             pendingPhoto = PendingPhoto(imageFile, imageUri)

@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">android_firebase</string>
     <string name="default_notification_channel_id" translatable="false">fcm_default_channel</string>
+    <string name="default_web_client_id" translatable="false">84550899612-bnd36ie6r4k3nvem7gfsqdo8addtkj7g.apps.googleusercontent.com</string>
 </resources>
