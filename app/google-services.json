@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "84550899612",
+    "project_id": "firabaseandroid-84be6",
+    "storage_bucket": "firabaseandroid-84be6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:84550899612:android:eaba565b540502f1435a59",
+        "android_client_info": {
+          "package_name": "com.franlop.android_firebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBnQBLoZyb-HrsSmmfjwY4PsVH4Z7MNMaM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:84550899612:android:d41aebecba0315e4435a59",
+        "android_client_info": {
+          "package_name": "com.marifer.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBnQBLoZyb-HrsSmmfjwY4PsVH4Z7MNMaM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
